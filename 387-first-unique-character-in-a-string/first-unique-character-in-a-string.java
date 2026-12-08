@@ -1,26 +1,21 @@
 class Solution {
     public int firstUniqChar(String s) {
-        int l = s.length();
-        if(l<=1)
+        LinkedHashMap<Character,Integer> map = new LinkedHashMap<>();
+        int len = s.length();
+        for(int i=0;i<len;i++)
         {
-            return 0;
+            char ch = s.charAt(i);
+            map.put(ch,map.getOrDefault(ch,0)+1);
         }
-        for(int i=0;i<l;i++)
+        int ans=0;
+        for(char ch:s.toCharArray())
         {
-            boolean istrue = true;
-            for(int j=0;j<l;j++)
+            if(map.get(ch)==1)
             {
-               if(s.charAt(i)==s.charAt(j) && i!=j)
-               {
-                    istrue=false;
-                    break;
-               }
+                return ans;
             }
-            if(istrue)
-            {
-                return i;
-            }
+            ans++;
         }
-        return -1; 
+        return -1;
     }
 }
